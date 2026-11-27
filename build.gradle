@@ -20,11 +20,16 @@ javafx {
 application {
     mainClass = 'CurrencyConverterApp'
 }
+
 jar {
     manifest {
         attributes(
-            'Main-Class': 'CurrencyConverterApp'
+            'Main-Class': application.mainClass.get()
         )
     }
 }
 
+tasks.register('copyRuntimeDependencies', Copy) {
+    from configurations.runtimeClasspath
+    into layout.buildDirectory.dir('libs/lib')
+}
